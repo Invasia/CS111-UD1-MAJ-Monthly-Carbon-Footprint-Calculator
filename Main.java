@@ -22,6 +22,15 @@
 
 public class Main 
 {
+    public static final double co2PerMileCar = 0.411;   // kg CO2 per mile driven (car)
+    public static final double CO2PerKwh = 0.92;         // kg CO2 per kWh of electricity
+    public static final double co2PerKgMeat = 27.0;     // kg CO2 per kg of meat
+    public static final double co2PerMileBus = 0.15;    // kg CO2 per mile by bus
+    public static final double co2perMilePlane = 0.254; // kg CO2 per mile by air travel
+    public static final double co2PerLiterWater = 0.0003; // kg CO2 per liter of water
+    public static final double co2PerKgWaste = 2.5;     // kg CO2 per kg of waste
+    public static final double globalAverageEmissions = 4000.0; // kg CO2 per year
+
   /***** CONSTANT SECTION *****/
 
   public static void main(String[] args)
