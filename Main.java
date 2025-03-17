@@ -40,7 +40,7 @@ public class Main
     /***** DECLARATION SECTION *****/
   String carbonFootpring;
   int dailyDrivingDistance, dailyElectricityUsage, weeklyMeatConsumption,dailyBusDistance, dailyPlaneDistance, dailyWaterUsage, weeklyWaste; 
-    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance (miles):", 0,500);
+    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance in miles:", 0,500);
     
     /***** INITIALIZATION SECTION *****/
 
