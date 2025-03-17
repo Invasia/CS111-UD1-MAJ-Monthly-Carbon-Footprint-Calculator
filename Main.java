@@ -5,7 +5,7 @@
 ********************************************/
 
 /********************************************
-*	<TITLE OF PROGRAM>
+*	Yearly Carbon FootPrint Calculator!
 *********************************************
 *	PROGRAM DESCRIPTION:
 *	<1-2 sentences describing overall program>
@@ -26,30 +26,49 @@ public class Main
 //public static final String CO2_PER_MILE = "CO2 Per Mile", 
 //String CO2_PER_KWH = "CO2 Per KWH",
 
-    //public static final double co2PerMileCar = 0.411;   // kg CO2 per mile driven (car)
-    //public static final double CO2PerKwh = 0.92;         // kg CO2 per kWh of electricity
-    //public static final double co2PerKgMeat = 27.0;     // kg CO2 per kg of meat
-    //public static final double co2PerMileBus = 0.15;    // kg CO2 per mile by bus
-    //public static final double co2perMilePlane = 0.254; // kg CO2 per mile by air travel
-    //public static final double co2PerLiterWater = 0.0003; // kg CO2 per liter of water
-    //public static final double co2PerKgWaste = 2.5;     // kg CO2 per kg of waste
-    //public static final double globalAverageEmissions = 4000.0; // kg CO2 per year
+    public static final double co2PerMileCar = 0.411;   // kg CO2 per mile driven (car)
+    public static final double CO2PerKwh = 0.92;         // kg CO2 per kWh of electricity
+    public static final double co2PerKgBeef = 36.0;     // kg CO2 per kg of beef
+    public static final double co2PerMileBus = 0.15;    // kg CO2 per mile by bus
+    public static final double co2perMilePlane = 0.254; // kg CO2 per mile by air travel
+    public static final double co2PerLiterWater = 0.0003; // kg CO2 per liter of water
+    public static final double co2PerKgWaste = 2.5;     // kg CO2 per kg of waste
+    public static final double co2Per100Dollars = 10.0; // kg CO₂ per $100 spent on goods
+    public static final double globalAverageEmissions = 4000.0; // kg CO2 per year
     
   public static void main(String[] args)
   {
     /***** DECLARATION SECTION *****/
-  String carbonFootpring;
-  int dailyDrivingDistance, dailyElectricityUsage, weeklyMeatConsumption,dailyBusDistance, dailyPlaneDistance, dailyWaterUsage, weeklyWaste; 
-    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance in miles:", 0,500);
+  String name, currentMonth;
+  int dailyDrivingDistance, dailyElectricityUsage, monthlySpending, weeklyBeefConsumption,dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
     
     /***** INITIALIZATION SECTION *****/
+    name = UtilityBelt.readString("Enter your name", 1, 30);
+    currentMonth = UtilityBelt.readString("What is the current Month", 3,12);
+    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance in miles:", 0,500);
+    yearlyPlaneDistance =
+    dailyElectricityUsage = 
+    weeklyWaste =
+    dailyBusDistance =
+    dailyWaterUsage = 
+    monthlySpending = 
+    weeklyBeefConsumption = 
 
     /***** INTRO SECTION *****/
 
     /***** PROCESSING SECTION *****/
+    
+    double drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance);
 
     /***** OUTPUT SECTION *****/
+    System.out.printf("Your annual driving emissions: %.2f kg CO2\n", drivingEmissions);
     
-  }
+      }
+  
   /***** STATIC METHODS *****/
+  public static double calculateDrivingEmissions(int miles) {
+    return miles * co2PerMileCar * 365; 
+    }
+
+
 }
