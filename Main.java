@@ -20,8 +20,6 @@
 public class Main 
 {
   /***** CONSTANT SECTION *****/
-//public static final String CO2_PER_MILE = "CO2 Per Mile", 
-//String CO2_PER_KWH = "CO2 Per KWH",
 
     public static final double CO2_PER_MILE_CAR = 0.411;   // kg CO2 per mile driven (car) 
     public static final double CO2_PER_KWH = 0.92;         // kg CO2 per kWh of electricity
@@ -29,7 +27,7 @@ public class Main
     public static final double CO2_PER_MILE_BUS = 0.15;    // kg CO2 per mile by bus
     public static final double CO2_PER_MILE_PLANE = 0.254; // kg CO2 per mile by air travel
     public static final double CO2_PER_LITER_WATER = 0.0003; // kg CO2 per liter of water
-    public static final double co2PerKgWasteCO2_PER_KG_WASTE = 2.5;     // kg CO2 per kg of waste
+    public static final double CO2_PER_KG_WASTE = 2.5;     // kg CO2 per kg of waste
     public static final double CO2_PER_100DOLLARS = 10.0; // kg CO₂ per $100 spent on goods
     public static final double GLOBAL_AVERAGE_EMISSIONS = 333.33; // 4000 kg CO2 per year (monthly average)
 
@@ -37,6 +35,7 @@ public class Main
   public static void main(String[] args)
   {
     /***** DECLARATION SECTION *****/
+
   String name, currentMonth;
   int dailyDrivingDistance, dailyElectricityUsage, weeklySpending, weeklyBeefConsumption, dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
   double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, spendingEmissions, planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
@@ -54,12 +53,11 @@ public class Main
     weeklySpending = UtilityBelt.readInt("Enter how much money you spend in a week: $", 0, 999);
     weeklyBeefConsumption = UtilityBelt.readInt("Enter how much beef you consume in a week (in kilograms):", 0, 200 );
 
-
     /***** INTRO SECTION *****/
 
     /***** PROCESSING SECTION *****/
   
-        int daysInMonth = getDaysInMonth(currentMonth);
+      int daysInMonth = getDaysInMonth(currentMonth);
   
       drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance, daysInMonth);
       electricityEmissions = calculateElectricityEmissions(dailyElectricityUsage, daysInMonth);
@@ -115,16 +113,19 @@ public class Main
 
 
   public static double calculateDrivingEmissions(int miles, int daysInMonth) {
-    return miles * co2PerMileCar * daysInMonth; //Mya
+    return miles * CO2_PER_MILE_CAR * daysInMonth; //Mya
   }
 
   public static double calculateElectricityEmissions(int kWh, int daysInMonth) {
-    return kWh * CO2PerKwh * daysInMonth; //Janelle
+    return kWh * CO2_PER_KWH * daysInMonth; //Janelle
   }
 
   public static double calculatePlaneEmissions(int miles) {
-    return (miles / 12.0) * co2perMilePlane; //Janelle
+    return (miles / 12.0) * CO2_PER_MILE_PLANE ; //Janelle
   }
 
+  public static double calculateWasteEmissions(int weeklyWaste) {
+    return weeklyWaste * CO2_PER_KG_WASTE *4 // 4 weeks in month (Mya)
+  }
 
 }
