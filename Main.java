@@ -1,7 +1,7 @@
 /********************************************
 *	AUTHORS:	<your names>
 * COLLABORATORS: <name of peer, tutor, instructor, anyone else who helped>
-*	LAST MODIFIED:	<date of last change>
+*	LAST MODIFIED:	3-18-2025
 ********************************************/
 
 /********************************************
@@ -16,9 +16,6 @@
 *	STATIC METHODS:
 * <list of static methods and which teammate made each>
 *********************************************/
-
-//testing
-//testing
 
 public class Main 
 {
@@ -35,7 +32,8 @@ public class Main
     public static final double co2PerKgWasteCO2_PER_KG_WASTE = 2.5;     // kg CO2 per kg of waste
     public static final double CO2_PER_100DOLLARS = 10.0; // kg CO₂ per $100 spent on goods
     public static final double GLOBAL_AVERAGE_EMISSIONS = 333.33; // 4000 kg CO2 per year (monthly average)
-    
+
+
   public static void main(String[] args)
   {
     /***** DECLARATION SECTION *****/
@@ -74,7 +72,6 @@ public class Main
       totalEmissions = drivingEmissions + electricityEmissions + planeEmissions + wasteEmissions +
                        busEmissions + waterEmissions + beefEmissions + spendingEmissions;
 
-    //needs work as well
 
     /***** OUTPUT SECTION *****/
 
@@ -116,12 +113,18 @@ public class Main
     }
   }
 
+
   public static double calculateDrivingEmissions(int miles, int daysInMonth) {
-  return miles * CO2_PER_MILE_CAR * daysInMonth;
+    return miles * co2PerMileCar * daysInMonth; //Mya
   }
 
-  //calculate plane emiisions
-  //return
+  public static double calculateElectricityEmissions(int kWh, int daysInMonth) {
+    return kWh * CO2PerKwh * daysInMonth; //Janelle
+  }
+
+  public static double calculatePlaneEmissions(int miles) {
+    return (miles / 12.0) * co2perMilePlane; //Janelle
+  }
 
 
 }
