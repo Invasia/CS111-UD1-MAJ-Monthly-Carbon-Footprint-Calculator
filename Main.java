@@ -9,9 +9,9 @@
 *********************************************
 *	PROGRAM DESCRIPTION:
 *	This program calculates a user's monthly carbon dioxide (CO2) emissions 
-  based on their daily activities, such as driving, plane travel, electricity/water/waste usage, 
-  beef consumption, bus transportation, and spending. It then compares the user's total emissions 
-  to the global monthly average and provides feedback on their environmental impact.
+  based on their daily activities, such as driving, electricity usage, beef consumption, 
+  transportation, and spending. It then compares the user's total emissions to the global 
+  monthly average and provides feedback on their environmental impact.
 *********************************************
 *	ALGORITHM:
 *	START  
@@ -69,28 +69,28 @@
 *********************************************
 *	STATIC METHODS:
 * calculateDrivingEmissions(int dailyDrivingDistance, int daysInMonth)  
- * - Calculates CO2 emissions from driving. (Mya)  
+ * - Calculates CO₂ emissions from driving. (Mya)  
   
 * calculateElectricityEmissions(int dailyElectricityUsage, int daysInMonth)  
- * - Calculates CO2 emissions from electricity use. (Janelle)  
+ * - Calculates CO₂ emissions from electricity use. (Janelle)  
   
 * calculatePlaneEmissions(int yearlyPlaneDistance)  
- * - Calculates monthly CO2 emissions from air travel. (Janelle)  
+ * - Calculates monthly CO₂ emissions from air travel. (Janelle)  
   
 * calculateWasteEmissions(int weeklyWaste)  
- * - Calculates CO2 emissions from waste disposal. (Mya)  
+ * - Calculates CO₂ emissions from waste disposal. (Mya)  
   
 * calculateBusEmissions(int dailyBusDistance, int daysInMonth)  
- * - Calculates CO2 emissions from bus travel. (Alex)  
+ * - Calculates CO₂ emissions from bus travel. (Alex)  
   
 * calculateWaterEmissions(int dailyWaterUsage, int daysInMonth)  
- * - Calculates CO2 emissions from water usage. (Alex)  
+ * - Calculates CO₂ emissions from water usage. (Alex)  
   
 * calculateBeefEmissions(int weeklyBeefConsumption)  
- * - Calculates CO2 emissions from beef consumption. (Alex)  
+ * - Calculates CO₂ emissions from beef consumption. (Alex)  
   
 * calculateSpendingEmissions(int weeklySpending)  
- * - Calculates CO2 emissions from spending on clothes. (Alex)
+ * - Calculates CO₂ emissions from spending on clothes. (Alex)
 *********************************************/
 
 public class Main 
@@ -110,6 +110,11 @@ public class Main
 
   public static void main(String[] args)
   {
+    
+    /***** INTRO SECTION *****/
+
+    displayIntroduction();
+
     /***** DECLARATION SECTION *****/
 
   String name, currentMonth;
@@ -119,18 +124,17 @@ public class Main
     /***** INITIALIZATION SECTION *****/
 
     name = UtilityBelt.readString("Enter your name: ", 1, 30);
-    currentMonth = UtilityBelt.readString("What is the current Month: ", 3,12);
+    currentMonth = UtilityBelt.readString("What is the current month: ", 3,12);
     dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance (in miles): ", 0, 500);
     yearlyPlaneDistance = UtilityBelt.readInt("Enter your yearly plane distace (in miles): ", 0, 5000);
     dailyElectricityUsage = UtilityBelt.readInt("Enter how much electricity you use (in kWh): ", 0, 500);
     weeklyWaste = UtilityBelt.readInt("Enter how much waste (trash) you throw away weekly (in kilograms): ", 0, 500);
     dailyBusDistance = UtilityBelt.readInt("Enter your daily bus distance (in miles): ", 0, 500);
     dailyWaterUsage = UtilityBelt.readInt("Enter how much water you use daily (in liters):", 0, 500);
-    weeklySpending = UtilityBelt.readInt("Enter how much money you spend in a week: $", 0, 999);
+    weeklySpending = UtilityBelt.readInt("Enter how much money you spend in a week (round to nearest whole dollar): $", 0, 999);
     weeklyBeefConsumption = UtilityBelt.readInt("Enter how much beef you consume in a week (in kilograms):", 0, 200 );
 
-    /***** INTRO SECTION *****/
-
+   
     /***** PROCESSING SECTION *****/
   
       int daysInMonth = getDaysInMonth(currentMonth);
@@ -173,6 +177,17 @@ public class Main
   
   /***** STATIC METHODS *****/
 
+  public static void displayIntroduction() { 
+    System.out.println("=================================================");
+    System.out.println("🌍 Welcome to the Carbon Footprint Calculator! 🌱");
+    System.out.println("This program calculates your monthly CO2 emissions ");
+    System.out.println("based on your daily habits, such as driving, electricity use,");
+    System.out.println("food consumption, and more.");
+    System.out.println("Try to keep your emissions below the global average! ");
+    System.out.println("=================================================\n");
+    
+  }
+
   public static int getDaysInMonth(String month) {
     switch (month.toLowerCase()) {
         case "january": case "march": case "may": case "july": 
@@ -189,33 +204,33 @@ public class Main
 
 
   public static double calculateDrivingEmissions(int dailyDrivingDistance, int daysInMonth) {
-    return dailyDrivingDistance * CO2_PER_MILE_CAR * daysInMonth; //Mya
+    return dailyDrivingDistance * CO2_PER_MILE_CAR * daysInMonth;
   }
 
   public static double calculateElectricityEmissions(int dailyElectricityUsage, int daysInMonth) {
-    return dailyElectricityUsage * CO2_PER_KWH * daysInMonth; //Janelle
+    return dailyElectricityUsage * CO2_PER_KWH * daysInMonth;
   }
 
   public static double calculatePlaneEmissions(int yearlyPlaneDistance) {
-    return (yearlyPlaneDistance / 12.0) * CO2_PER_MILE_PLANE ; //Janelle
+    return (yearlyPlaneDistance / 12.0) * CO2_PER_MILE_PLANE ;
   }
 
   public static double calculateWasteEmissions(int weeklyWaste) {
-    return weeklyWaste * CO2_PER_KG_WASTE * 4 ;// 4 weeks in month (Mya)
+    return weeklyWaste * CO2_PER_KG_WASTE * 4 ;// 4 weeks in month 
   }
   public static double calculateBusEmissions(int dailyBusDistance, int daysInMonth) {
-  return dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth; //Alex
+  return dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth;
   }
 
   public static double calculateWaterEmissions(int dailyWaterUsage, int daysInMonth) {
-  return dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth; //Alex
+  return dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth; 
   }
 
   public static double calculateBeefEmissions(int weeklyBeefConsumption) {
-    return weeklyBeefConsumption * CO2_PER_KG_BEEF * 4; //Alex
+    return weeklyBeefConsumption * CO2_PER_KG_BEEF * 4;
   }
 
    public static double calculateSpendingEmissions(int weeklySpending) {
-    return (weeklySpending / 100) * CO2_PER_100DOLLARS * 4; //Alex
+    return (weeklySpending / 100) * CO2_PER_100DOLLARS * 4;
   }
 }
