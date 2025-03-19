@@ -66,7 +66,7 @@ public class Main
       busEmissions = calculateBusEmissions(dailyBusDistance, daysInMonth);
       waterEmissions = calculateWaterEmissions(dailyWaterUsage, daysInMonth);
       beefEmissions = calculateBeefEmissions(weeklyBeefConsumption);
-      spendingEmissions = weeklySpending * CO2_PER_100DOLLARS * 4; // 4 weeks in a month
+      spendingEmissions = calculateSpendingEmissions(weeklySpending); 
       totalEmissions = drivingEmissions + electricityEmissions + planeEmissions + wasteEmissions +
                        busEmissions + waterEmissions + beefEmissions + spendingEmissions;
 
@@ -136,6 +136,10 @@ public class Main
   }
 
   public static double calculateBeefEmissions(int weeklyBeefConsumption) {
-    return weeklyBeefConsumption * CO2_PER_KG_BEEF * 4; // 4 weeks in a month (Alex)
+    return weeklyBeefConsumption * CO2_PER_KG_BEEF * 4; //Alex
+  }
+
+   public static double calculateSpendingEmissions(int weeklySpending) {
+    return weeklySpending * CO2_PER_100DOLLARS * 4; //Alex
   }
 }
