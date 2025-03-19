@@ -3,14 +3,14 @@
 ## Program Overview: ##
 The Monthly Carbon Footprint Calculator helps users estimate their carbon emissions based on various activities like driving, electricity consumption, meat consumption, and more. By inputting simple daily and weekly data, this program computes the total carbon emissions and compares it to the global average, offering users insights into their environmental impact.
 ## Features: ##
-- Driving Emissions: Calculates CO2 emissions from daily driving distance.
-- Electricity Emissions: Estimates emissions based on daily electricity usage.
-- Plane Emissions: Computes emissions from yearly air travel.
-- Waste Emissions: Accounts for emissions related to weekly waste production.
-- Bus Emissions: Calculates emissions from daily bus travel.
-- Water Usage: Estimates CO2 emissions from daily water consumption.
-- Beef Consumption: Accounts for emissions from beef consumption.
-- Spending Emissions: Computes emissions based on weekly spending.
+- **Driving Emissions:** Calculates CO2 emissions from daily driving distance.
+- **Electricity Emissions:** Estimates emissions based on daily electricity usage.
+- **Plane Emissions:** Computes emissions from yearly air travel.
+- **Waste Emissions:** Accounts for emissions related to weekly waste production.
+- **Bus Emissions:** Calculates emissions from daily bus travel.
+- **Water Usage:** Estimates CO2 emissions from daily water consumption.
+- **Beef Consumption:** Accounts for emissions from beef consumption.
+- **Spending Emissions:** Computes emissions based on weekly spending.
 ## Program Flow: ##
 1. Introduction: The program introduces itself to the user.
 2. User Inputs: The user is prompted to input their driving distance, electricity usage, beef consumption, and other relevant data.
