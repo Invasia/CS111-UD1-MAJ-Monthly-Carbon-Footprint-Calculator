@@ -26,29 +26,29 @@ public class Main
 //public static final String CO2_PER_MILE = "CO2 Per Mile", 
 //String CO2_PER_KWH = "CO2 Per KWH",
 
-    public static final double co2PerMileCar = 0.411;   // kg CO2 per mile driven (car)
-    public static final double CO2PerKwh = 0.92;         // kg CO2 per kWh of electricity
-    public static final double co2PerKgBeef = 36.0;     // kg CO2 per kg of beef
-    public static final double co2PerMileBus = 0.15;    // kg CO2 per mile by bus
-    public static final double co2perMilePlane = 0.254; // kg CO2 per mile by air travel
-    public static final double co2PerLiterWater = 0.0003; // kg CO2 per liter of water
-    public static final double co2PerKgWaste = 2.5;     // kg CO2 per kg of waste
-    public static final double co2Per100Dollars = 10.0; // kg CO₂ per $100 spent on goods
-    public static final double globalAverageEmissions = 4000.0; // kg CO2 per year
+    public static final double CO2_PER_MILE_CAR = 0.411;   // kg CO2 per mile driven (car)
+    public static final double CO2_PER_KWH = 0.92;         // kg CO2 per kWh of electricity
+    public static final double CO2_PER_KG_BEEF = 36.0;     // kg CO2 per kg of beef
+    public static final double CO2_PER_MILE_BUS = 0.15;    // kg CO2 per mile by bus
+    public static final double CO2_PER_MILE_PLANE = 0.254; // kg CO2 per mile by air travel
+    public static final double CO2_PER_LITER_WATER = 0.0003; // kg CO2 per liter of water
+    public static final double co2PerKgWasteCO2_PER_KG_WASTE = 2.5;     // kg CO2 per kg of waste
+    public static final double CO2_PER_100DOLLARS = 10.0; // kg CO₂ per $100 spent on goods
+    public static final double GLOBAL_AVERAGE_EMISSIONS = 333.33; // 4000 kg CO2 per year (monthly average)
     
   public static void main(String[] args)
   {
     /***** DECLARATION SECTION *****/
   String name, currentMonth;
   int dailyDrivingDistance, dailyElectricityUsage, weeklySpending, weeklyBeefConsumption, dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
-  double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
+  double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, spendingEmissions, planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
 
     /***** INITIALIZATION SECTION *****/
 
     name = UtilityBelt.readString("Enter your name: ", 1, 30);
     currentMonth = UtilityBelt.readString("What is the current Month: ", 3,12);
     dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance (in miles): ", 0, 500);
-    yearlyPlaneDistance = UtilityBelt.readInt("Enter your yearly plane distace (in miles): ", 0, 500);
+    yearlyPlaneDistance = UtilityBelt.readInt("Enter your yearly plane distace (in miles): ", 0, 5000);
     dailyElectricityUsage = UtilityBelt.readInt("Enter how much electricity you use (in kWh): ", 0, 500);
     weeklyWaste = UtilityBelt.readInt("Enter how much waste (trash) you throw away weekly (in kilograms): ", 0, 500);
     dailyBusDistance = UtilityBelt.readInt("Enter your daily bus distance (in miles): ", 0, 500);
@@ -70,7 +70,7 @@ public class Main
       busEmissions = calculateBusEmissions(dailyBusDistance, daysInMonth);
       waterEmissions = calculateWaterEmissions(dailyWaterUsage, daysInMonth);
       beefEmissions = calculateBeefEmissions(weeklyBeefConsumption);
-      spendingEmissions = weeklySpending * co2Per100Dollars * 4; // 4 weeks in a month
+      spendingEmissions = weeklySpending * CO2_PER_100DOLLARS * 4; // 4 weeks in a month
       totalEmissions = drivingEmissions + electricityEmissions + planeEmissions + wasteEmissions +
                        busEmissions + waterEmissions + beefEmissions + spendingEmissions;
 
@@ -88,15 +88,15 @@ public class Main
     System.out.printf("Your monthly water emissions: %.2f kg CO2\n", waterEmissions);
     System.out.printf("Your monthly spending emissions: %.2f kg CO2\n", spendingEmissions);
     System.out.printf("Your monthly beef consumption: %.2f kg CO2\n", beefEmissions);
-    System.out.printf("TOTAL Monthly CO2 Emissions: %.2f kg CO₂\n", totalEmissions);
+    System.out.printf("TOTAL monthly CO2 Emissions: %.2f kg CO₂\n", totalEmissions);
 
     System.out.println("n===== The Global Average =====");
-    if (totalEmissions < globalAverageEmissions) {
-      System.out.printf("✅ Your emissions (%.2f kg CO2) are BELOW the global monthly average (%.2f kg CO₂)!\n", totalEmissions, globalAverageEmissions);
-      System.out.println("Great job! Keep up your eco-friendly habits! 🌿");
+    if (totalEmissions < GLOBAL_AVERAGE_EMISSIONS) {
+      System.out.printf("✅ Your emissions (%.2f kg CO2) are BELOW the global monthly average (%.2f kg CO₂)!\n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
+      System.out.println("Great job! Keep up your eco-friendly habits! ");
     } else {
-      System.out.printf("❌ Your emissions (%.2f kg CO2) are ABOVE the global monthly average (%.2f kg CO₂).\n", totalEmissions, globalAverageEmissions);
-      System.out.println("Consider reducing your carbon footprint by driving less, using energy-efficient appliances, and eating less beef! 🌎");
+      System.out.printf("❌ Your emissions (%.2f kg CO2) are ABOVE the global monthly average (%.2f kg CO₂).\n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
+      System.out.println("Consider reducing your carbon footprint by driving less, using energy-efficient appliances, and eating less beef! ");
       }
   }
   
@@ -117,7 +117,7 @@ public class Main
   }
 
   public static double calculateDrivingEmissions(int miles, int daysInMonth) {
-  return miles * co2PerMileCar * daysInMonth;
+  return miles * CO2_PER_MILE_CAR * daysInMonth;
   }
 
   //calculate plane emiisions
