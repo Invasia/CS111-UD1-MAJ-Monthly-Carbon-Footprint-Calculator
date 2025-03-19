@@ -78,14 +78,14 @@ public class Main
     System.out.printf("Your monthly driving emissions: %.2f kg CO2\n", drivingEmissions);
     System.out.printf("Your plane emissions(yearly): %.2f kg CO2\n", planeEmissions);
     System.out.printf("Your monthly electricity emissions: %.2f kg CO2\n", electricityEmissions);
-    System.out.printf("Your monthly waste emissions: %.2f kg CO2\n", weeklyWaste);
+    System.out.printf("Your monthly waste emissions: %.2f kg CO2\n", wasteEmissions);
     System.out.printf("Your monthly bus emissions: %.2f kg CO2\n", busEmissions);
     System.out.printf("Your monthly water emissions: %.2f kg CO2\n", waterEmissions);
     System.out.printf("Your monthly spending emissions: %.2f kg CO2\n", spendingEmissions);
     System.out.printf("Your monthly beef consumption: %.2f kg CO2\n", beefEmissions);
     System.out.printf("TOTAL monthly CO2 Emissions: %.2f kg CO₂\n", totalEmissions);
 
-    System.out.println("n===== The Global Average =====");
+    System.out.println("\n===== The Global Average =====");
     if (totalEmissions < GLOBAL_AVERAGE_EMISSIONS) {
       System.out.printf("✅ Your emissions (%.2f kg CO2) are BELOW the global monthly average (%.2f kg CO₂)!\n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
       System.out.println("Great job! Keep up your eco-friendly habits! ");
@@ -112,27 +112,27 @@ public class Main
   }
 
 
-  public static double calculateDrivingEmissions(int miles, int daysInMonth) {
-    return miles * CO2_PER_MILE_CAR * daysInMonth; //Mya
+  public static double calculateDrivingEmissions(int dailyDrivingDistance, int daysInMonth) {
+    return dailyDrivingDistance * CO2_PER_MILE_CAR * daysInMonth; //Mya
   }
 
-  public static double calculateElectricityEmissions(int kWh, int daysInMonth) {
-    return kWh * CO2_PER_KWH * daysInMonth; //Janelle
+  public static double calculateElectricityEmissions(int dailyElectricityUsage, int daysInMonth) {
+    return dailyElectricityUsage * CO2_PER_KWH * daysInMonth; //Janelle
   }
 
-  public static double calculatePlaneEmissions(int miles) {
-    return (miles / 12.0) * CO2_PER_MILE_PLANE ; //Janelle
+  public static double calculatePlaneEmissions(int yearlyPlaneDistance) {
+    return (yearlyPlaneDistance / 12.0) * CO2_PER_MILE_PLANE ; //Janelle
   }
 
   public static double calculateWasteEmissions(int weeklyWaste) {
     return weeklyWaste * CO2_PER_KG_WASTE * 4 ;// 4 weeks in month (Mya)
   }
-  public static double calculateBusEmissions(int miles, int daysInMonth) {
-  return miles * CO2_PER_MILE_BUS * daysInMonth; //Alex
+  public static double calculateBusEmissions(int dailyBusDistance, int daysInMonth) {
+  return dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth; //Alex
   }
 
-  public static double calculateWaterEmissions(int liters, int daysInMonth) {
-  return liters * CO2_PER_LITER_WATER * daysInMonth; //Alex
+  public static double calculateWaterEmissions(int dailyWaterUsage, int daysInMonth) {
+  return dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth; //Alex
   }
 
   public static double calculateBeefEmissions(int weeklyBeefConsumption) {
