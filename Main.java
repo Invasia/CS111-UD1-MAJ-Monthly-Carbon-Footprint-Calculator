@@ -41,24 +41,25 @@ public class Main
     /***** DECLARATION SECTION *****/
   String name, currentMonth;
   int dailyDrivingDistance, dailyElectricityUsage, monthlySpending, weeklyBeefConsumption,dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
-    
+  double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
+
     /***** INITIALIZATION SECTION *****/
     name = UtilityBelt.readString("Enter your name", 1, 30);
     currentMonth = UtilityBelt.readString("What is the current Month", 3,12);
     dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance in miles:", 0,500);
-    yearlyPlaneDistance =
-    dailyElectricityUsage = 
-    weeklyWaste =
-    dailyBusDistance =
-    dailyWaterUsage = 
-    monthlySpending = 
-    weeklyBeefConsumption = 
+    //yearlyPlaneDistance =
+    //dailyElectricityUsage = 
+    //weeklyWaste =
+    //dailyBusDistance =
+    //dailyWaterUsage = 
+    //monthlySpending = 
+    //weeklyBeefConsumption = 
 
     /***** INTRO SECTION *****/
 
     /***** PROCESSING SECTION *****/
-    
-    double drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance);
+  
+    drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance);
 
     /***** OUTPUT SECTION *****/
     System.out.printf("Your annual driving emissions: %.2f kg CO2\n", drivingEmissions);
