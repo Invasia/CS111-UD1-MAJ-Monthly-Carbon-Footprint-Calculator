@@ -8,7 +8,10 @@
 *	Yearly Carbon FootPrint Calculator!
 *********************************************
 *	PROGRAM DESCRIPTION:
-*	<1-2 sentences describing overall program>
+*	This program calculates a user's monthly carbon dioxide (CO2) emissions 
+  based on their daily activities, such as driving, electricity usage, beef consumption, 
+  transportation, and spending. It then compares the user's total emissions to the global 
+  monthly average and provides feedback on their environmental impact.
 *********************************************
 *	ALGORITHM:
 *	START  
