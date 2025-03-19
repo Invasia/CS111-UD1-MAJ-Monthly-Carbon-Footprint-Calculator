@@ -45,7 +45,7 @@
                      wasteEmissions + busEmissions + waterEmissions +   
                      beefEmissions + spendingEmissions  
 
-    // Display results  
+* Display results  
     PRINT "=== Monthly CO2 Emissions Report ==="  
     PRINT "Month: ", currentMonth, " (", daysInMonth, " days)"  
     PRINT "Driving emissions: ", drivingEmissions, " kg CO2"  
@@ -58,7 +58,7 @@
     PRINT "Beef consumption emissions: ", beefEmissions, " kg CO2"  
     PRINT "TOTAL monthly CO2 Emissions: ", totalEmissions, " kg CO2"  
 
-    //Compare to global average  
+* Compare to global average  
     IF totalEmissions < GLOBAL_AVERAGE_EMISSIONS THEN  
         PRINT "Your emissions are BELOW the global average!"  
     ELSE  
