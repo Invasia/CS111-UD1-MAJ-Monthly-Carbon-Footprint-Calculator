@@ -125,7 +125,7 @@ public class Main
   }
 
   public static double calculateWasteEmissions(int weeklyWaste) {
-    return weeklyWaste * CO2_PER_KG_WASTE *4 // 4 weeks in month (Mya)
+    return weeklyWaste * CO2_PER_KG_WASTE * 4 ;// 4 weeks in month (Mya)
   }
 
 }
