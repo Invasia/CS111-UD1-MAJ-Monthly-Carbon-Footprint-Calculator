@@ -9,9 +9,9 @@
 *********************************************
 *	PROGRAM DESCRIPTION:
 *	This program calculates a user's monthly carbon dioxide (CO2) emissions 
-  based on their daily activities, such as driving, electricity usage, beef consumption, 
-  transportation, and spending. It then compares the user's total emissions to the global 
-  monthly average and provides feedback on their environmental impact.
+  based on their daily activities, such as driving, plane travel, electricity/water/waste usage, 
+  beef consumption, bus transportation, and spending. It then compares the user's total emissions 
+  to the global monthly average and provides feedback on their environmental impact.
 *********************************************
 *	ALGORITHM:
 *	START  
@@ -69,28 +69,28 @@
 *********************************************
 *	STATIC METHODS:
 * calculateDrivingEmissions(int dailyDrivingDistance, int daysInMonth)  
- * - Calculates CO₂ emissions from driving. (Mya)  
+ * - Calculates CO2 emissions from driving. (Mya)  
   
 * calculateElectricityEmissions(int dailyElectricityUsage, int daysInMonth)  
- * - Calculates CO₂ emissions from electricity use. (Janelle)  
+ * - Calculates CO2 emissions from electricity use. (Janelle)  
   
 * calculatePlaneEmissions(int yearlyPlaneDistance)  
- * - Calculates monthly CO₂ emissions from air travel. (Janelle)  
+ * - Calculates monthly CO2 emissions from air travel. (Janelle)  
   
 * calculateWasteEmissions(int weeklyWaste)  
- * - Calculates CO₂ emissions from waste disposal. (Mya)  
+ * - Calculates CO2 emissions from waste disposal. (Mya)  
   
 * calculateBusEmissions(int dailyBusDistance, int daysInMonth)  
- * - Calculates CO₂ emissions from bus travel. (Alex)  
+ * - Calculates CO2 emissions from bus travel. (Alex)  
   
 * calculateWaterEmissions(int dailyWaterUsage, int daysInMonth)  
- * - Calculates CO₂ emissions from water usage. (Alex)  
+ * - Calculates CO2 emissions from water usage. (Alex)  
   
 * calculateBeefEmissions(int weeklyBeefConsumption)  
- * - Calculates CO₂ emissions from beef consumption. (Alex)  
+ * - Calculates CO2 emissions from beef consumption. (Alex)  
   
 * calculateSpendingEmissions(int weeklySpending)  
- * - Calculates CO₂ emissions from spending on clothes. (Alex)
+ * - Calculates CO2 emissions from spending on clothes. (Alex)
 *********************************************/
 
 public class Main 
