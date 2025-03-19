@@ -5,7 +5,7 @@
 ********************************************/
 
 /********************************************
-*	Yearly Carbon FootPrint Calculator!
+*	Monthly Carbon FootPrint Calculator!
 *********************************************
 *	PROGRAM DESCRIPTION:
 *	This program calculates a user's monthly carbon dioxide (CO2) emissions 
@@ -15,7 +15,7 @@
 *********************************************
 *	ALGORITHM:
 *	START  
-    // Get user inputs  
+* Get user inputs  
     ASK user for name  
     ASK user for the current month  
     ASK user for daily driving distance (miles)  
@@ -27,10 +27,10 @@
     ASK user for weekly spending ($)  
     ASK user for weekly beef consumption (kg)  
 
-    // Get the number of days in the given month  
+* Get the number of days in the given month  
     daysInMonth = getDaysInMonth(currentMonth)  
 
-    // Calculate emissions  
+* Calculate emissions  
     drivingEmissions = dailyDrivingDistance * CO2_PER_MILE_CAR * daysInMonth  
     electricityEmissions = dailyElectricityUsage * CO2_PER_KWH * daysInMonth  
     planeEmissions = (yearlyPlaneDistance / 12) * CO2_PER_MILE_PLANE  
@@ -40,7 +40,7 @@
     beefEmissions = weeklyBeefConsumption * CO2_PER_KG_BEEF * 4  
     spendingEmissions = (weeklySpending / 100) * CO2_PER_100DOLLARS * 4  
 
-    // Calculate total emissions  
+* Calculate total emissions  
     totalEmissions = drivingEmissions + electricityEmissions + planeEmissions +   
                      wasteEmissions + busEmissions + waterEmissions +   
                      beefEmissions + spendingEmissions  
@@ -58,17 +58,39 @@
     PRINT "Beef consumption emissions: ", beefEmissions, " kg CO2"  
     PRINT "TOTAL monthly CO2 Emissions: ", totalEmissions, " kg CO2"  
 
-    // Compare to global average  
+    //Compare to global average  
     IF totalEmissions < GLOBAL_AVERAGE_EMISSIONS THEN  
         PRINT "Your emissions are BELOW the global average!"  
     ELSE  
         PRINT "Your emissions are ABOVE the global average!"  
         PRINT "Consider ways to reduce your carbon footprint."  
     ENDIF  
-END
+* END
 *********************************************
 *	STATIC METHODS:
-* <list of static methods and which teammate made each>
+* calculateDrivingEmissions(int dailyDrivingDistance, int daysInMonth)  
+ * - Calculates CO₂ emissions from driving. (Mya)  
+  
+* calculateElectricityEmissions(int dailyElectricityUsage, int daysInMonth)  
+ * - Calculates CO₂ emissions from electricity use. (Janelle)  
+  
+* calculatePlaneEmissions(int yearlyPlaneDistance)  
+ * - Calculates monthly CO₂ emissions from air travel. (Janelle)  
+  
+* calculateWasteEmissions(int weeklyWaste)  
+ * - Calculates CO₂ emissions from waste disposal. (Mya)  
+  
+* calculateBusEmissions(int dailyBusDistance, int daysInMonth)  
+ * - Calculates CO₂ emissions from bus travel. (Alex)  
+  
+* calculateWaterEmissions(int dailyWaterUsage, int daysInMonth)  
+ * - Calculates CO₂ emissions from water usage. (Alex)  
+  
+* calculateBeefEmissions(int weeklyBeefConsumption)  
+ * - Calculates CO₂ emissions from beef consumption. (Alex)  
+  
+* calculateSpendingEmissions(int weeklySpending)  
+ * - Calculates CO₂ emissions from spending on clothes. (Alex)
 *********************************************/
 
 public class Main 
