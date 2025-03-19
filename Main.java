@@ -118,8 +118,10 @@ public class Main
     /***** DECLARATION SECTION *****/
 
   String name, currentMonth;
-  int dailyDrivingDistance, dailyElectricityUsage, weeklySpending, weeklyBeefConsumption, dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
-  double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, spendingEmissions, planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
+  int dailyDrivingDistance, dailyElectricityUsage, weeklySpending, weeklyBeefConsumption, 
+      dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
+  double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, spendingEmissions, 
+         planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
 
     /***** INITIALIZATION SECTION *****/
 
@@ -163,14 +165,14 @@ public class Main
     System.out.printf("Your monthly water emissions: %.2f kg CO2\n", waterEmissions);
     System.out.printf("Your monthly spending emissions: %.2f kg CO2\n", spendingEmissions);
     System.out.printf("Your monthly beef consumption: %.2f kg CO2\n", beefEmissions);
-    System.out.printf("TOTAL monthly CO2 Emissions: %.2f kg CO₂\n", totalEmissions);
+    System.out.printf("TOTAL monthly CO2 Emissions: %.2f kg CO2\n", totalEmissions);
 
     System.out.println("\n===== The Global Average =====");
     if (totalEmissions < GLOBAL_AVERAGE_EMISSIONS) {
-      System.out.printf("✅ Your emissions (%.2f kg CO2) are BELOW the global monthly average (%.2f kg CO₂)!\n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
+      System.out.printf("✅ Your emissions (%.2f kg CO2) are BELOW the global monthly average (%.2f kg CO2)!\n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
       System.out.println("Great job! Keep up your eco-friendly habits! ");
     } else {
-      System.out.printf("❌ Your emissions (%.2f kg CO2) are ABOVE the global monthly average (%.2f kg CO₂).\n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
+      System.out.printf("❌ Your emissions (%.2f kg CO2) are ABOVE the global monthly average (%.2f kg CO2).\n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
       System.out.println("Consider reducing your carbon footprint by driving less, using energy-efficient appliances, and eating less beef! ");
       }
   }
