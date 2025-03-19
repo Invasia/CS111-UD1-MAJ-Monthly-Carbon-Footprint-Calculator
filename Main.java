@@ -61,10 +61,18 @@ public class Main
 
     /***** PROCESSING SECTION *****/
   
-    int daysInMonth = getDaysInMonth(currentMonth);
-
-
-    drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance, daysInMonth);
+        int daysInMonth = getDaysInMonth(currentMonth);
+  
+      drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance, daysInMonth);
+      electricityEmissions = calculateElectricityEmissions(dailyElectricityUsage, daysInMonth);
+      planeEmissions = calculatePlaneEmissions(yearlyPlaneDistance);
+      wasteEmissions = calculateWasteEmissions(weeklyWaste);
+      busEmissions = calculateBusEmissions(dailyBusDistance, daysInMonth);
+      waterEmissions = calculateWaterEmissions(dailyWaterUsage, daysInMonth);
+      beefEmissions = calculateBeefEmissions(weeklyBeefConsumption);
+      spendingEmissions = weeklySpending * co2Per100Dollars * 4; // 4 weeks in a month
+      totalEmissions = drivingEmissions + electricityEmissions + planeEmissions + wasteEmissions +
+                       busEmissions + waterEmissions + beefEmissions + spendingEmissions;
 
     //needs work as well
 
