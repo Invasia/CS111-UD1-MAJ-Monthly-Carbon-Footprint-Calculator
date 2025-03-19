@@ -76,7 +76,7 @@ public class Main
     System.out.printf("\n=== Monthly CO2 Emissions Report for %s ===\n", name);
     System.out.printf("Month: %s (%d days)\n", currentMonth, daysInMonth);
     System.out.printf("Your monthly driving emissions: %.2f kg CO2\n", drivingEmissions);
-    System.out.printf("Your plane emissions(monthly): %.2f kg CO2\n", planeEmissions);
+    System.out.printf("Your plane emissions(monthly Average): %.2f kg CO2\n", planeEmissions);
     System.out.printf("Your monthly electricity emissions: %.2f kg CO2\n", electricityEmissions);
     System.out.printf("Your monthly waste emissions: %.2f kg CO2\n", wasteEmissions);
     System.out.printf("Your monthly bus emissions: %.2f kg CO2\n", busEmissions);
