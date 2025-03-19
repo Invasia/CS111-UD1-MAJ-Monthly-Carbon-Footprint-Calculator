@@ -19,8 +19,8 @@ The Monthly Carbon Footprint Calculator helps users estimate their carbon emissi
 ## Key Calculations: ##
 - Driving Emissions: `dailyDrivingDistance * CO2_PER_MILE_CAR * daysInMonth;`
 - Electricity Emissions: `dailyElectricityUsage * CO2_PER_KWH * daysInMonth;`
-- Plane Emissions: `(yearlyPlaneDistance / 12.0) * CO2_PER_MILE_PLANE ;`
-- Waste Emissions: `weeklyWaste * CO2_PER_KG_WASTE * 4 ;`
+- Plane Emissions: `(yearlyPlaneDistance / 12.0) * CO2_PER_MILE_PLANE;`
+- Waste Emissions: `weeklyWaste * CO2_PER_KG_WASTE * 4;`
 - Beef Emissions: `weeklyBeefConsumption * CO2_PER_KG_BEEF * 4;`
 - Bus Emissions: `dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth;`
 - Water Emissions: `dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth;`
