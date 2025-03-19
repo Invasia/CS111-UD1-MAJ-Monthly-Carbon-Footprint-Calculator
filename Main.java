@@ -127,5 +127,15 @@ public class Main
   public static double calculateWasteEmissions(int weeklyWaste) {
     return weeklyWaste * CO2_PER_KG_WASTE * 4 ;// 4 weeks in month (Mya)
   }
+  public static double calculateBusEmissions(int miles, int daysInMonth) {
+  return miles * CO2_PER_MILE_BUS * daysInMonth; //Alex
+  }
 
+  public static double calculateWaterEmissions(int liters, int daysInMonth) {
+  return liters * CO2_PER_LITER_WATER * daysInMonth; //Alex
+  }
+
+  public static double calculateBeefEmissions(int weeklyBeefConsumption) {
+    return weeklyBeefConsumption * CO2_PER_KG_BEEF * 4; // 4 weeks in a month (Alex)
+  }
 }
