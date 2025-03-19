@@ -26,7 +26,7 @@ public class Main
 //public static final String CO2_PER_MILE = "CO2 Per Mile", 
 //String CO2_PER_KWH = "CO2 Per KWH",
 
-    public static final double CO2_PER_MILE_CAR = 0.411;   // kg CO2 per mile driven (car)
+    public static final double CO2_PER_MILE_CAR = 0.411;   // kg CO2 per mile driven (car) 
     public static final double CO2_PER_KWH = 0.92;         // kg CO2 per kWh of electricity
     public static final double CO2_PER_KG_BEEF = 36.0;     // kg CO2 per kg of beef
     public static final double CO2_PER_MILE_BUS = 0.15;    // kg CO2 per mile by bus
