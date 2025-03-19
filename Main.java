@@ -40,21 +40,22 @@ public class Main
   {
     /***** DECLARATION SECTION *****/
   String name, currentMonth;
-  int dailyDrivingDistance, dailyElectricityUsage, monthlySpending, weeklyBeefConsumption,dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
+  int dailyDrivingDistance, dailyElectricityUsage, weeklySpending, weeklyBeefConsumption, dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
   double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
 
     /***** INITIALIZATION SECTION *****/
 
     name = UtilityBelt.readString("Enter your name: ", 1, 30);
     currentMonth = UtilityBelt.readString("What is the current Month: ", 3,12);
-    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance in miles: ", 0,500);
-    //yearlyPlaneDistance =
-    //dailyElectricityUsage = 
-    //weeklyWaste =
-    //dailyBusDistance =
-    //dailyWaterUsage = 
-    //weeklySpending = 
-    //weeklyBeefConsumption = 
+    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance (in miles): ", 0, 500);
+    yearlyPlaneDistance = UtilityBelt.readInt("Enter your yearly plane distace (in miles): ", 0, 500);
+    dailyElectricityUsage = UtilityBelt.readInt("Enter how much electricity you use (in kWh): ", 0, 500);
+    weeklyWaste = UtilityBelt.readInt("Enter how much waste (trash) you throw away weekly (in kilograms): ", 0, 500);
+    dailyBusDistance = UtilityBelt.readInt("Enter your daily bus distance (in miles): ", 0, 500);
+    dailyWaterUsage = UtilityBelt.readInt("Enter how much water you use daily (in liters):", 0, 500);
+    weeklySpending = UtilityBelt.readInt("Enter how much money you spend in a week: $", 0, 999);
+    weeklyBeefConsumption = UtilityBelt.readInt("Enter how much beef you consume in a week (in kilograms):", 0, 200 );
+
 
     /***** INTRO SECTION *****/
 
@@ -65,11 +66,15 @@ public class Main
 
     drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance, daysInMonth);
 
+    //needs work as well
+
     /***** OUTPUT SECTION *****/
 
     System.out.printf("\n=== Monthly CO2 Emissions Report for %s ===\n", name);
     System.out.printf("Month: %s (%d days)\n", currentMonth, daysInMonth);
     System.out.printf("Your monthly driving emissions: %.2f kg CO2\n", drivingEmissions);
+
+    //finish output
     
 
     
@@ -95,6 +100,9 @@ public class Main
   public static double calculateDrivingEmissions(int miles, int daysInMonth) {
   return miles * co2PerMileCar * daysInMonth;
   }
+
+  //calculate plane emiisions
+  //return
 
 
 }
