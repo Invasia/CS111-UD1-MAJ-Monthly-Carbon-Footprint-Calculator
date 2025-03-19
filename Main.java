@@ -23,12 +23,12 @@ public class Main
 
     public static final double CO2_PER_MILE_CAR = 0.404;   // kg CO2 per mile driven (car) 
     public static final double CO2_PER_KWH = 0.92;         // kg CO2 per kWh of electricity
-    public static final double CO2_PER_KG_BEEF = 102.7;     // kg CO2 per kg of beef
+    public static final double CO2_PER_KG_BEEF = 36.4;     // kg CO2 per kg of beef
     public static final double CO2_PER_MILE_BUS = 0.15;    // kg CO2 per mile by bus
     public static final double CO2_PER_MILE_PLANE = 0.195; // kg CO2 per mile by air travel
     public static final double CO2_PER_LITER_WATER = 0.0003; // kg CO2 per liter of water
     public static final double CO2_PER_KG_WASTE = 2.5;     // kg CO2 per kg of waste
-    public static final double CO2_PER_100DOLLARS = 10.0; // kg CO₂ per $100 spent on clothes
+    public static final double CO2_PER_100DOLLARS = 5.0; // kg CO2 per $100 spent on clothes
     public static final double GLOBAL_AVERAGE_EMISSIONS = 391.67; // 4700 kg CO2 per year (monthly average)
 
 
@@ -76,7 +76,7 @@ public class Main
     System.out.printf("\n=== Monthly CO2 Emissions Report for %s ===\n", name);
     System.out.printf("Month: %s (%d days)\n", currentMonth, daysInMonth);
     System.out.printf("Your monthly driving emissions: %.2f kg CO2\n", drivingEmissions);
-    System.out.printf("Your plane emissions(monthly average): %.2f kg CO2\n", planeEmissions);
+    System.out.printf("Your plane emissions(monthly): %.2f kg CO2\n", planeEmissions);
     System.out.printf("Your monthly electricity emissions: %.2f kg CO2\n", electricityEmissions);
     System.out.printf("Your monthly waste emissions: %.2f kg CO2\n", wasteEmissions);
     System.out.printf("Your monthly bus emissions: %.2f kg CO2\n", busEmissions);
@@ -140,6 +140,6 @@ public class Main
   }
 
    public static double calculateSpendingEmissions(int weeklySpending) {
-    return weeklySpending * CO2_PER_100DOLLARS * 4; //Alex
+    return weeklySpending * (CO2_PER_100DOLLARS / 100) * 4; //Alex
   }
 }
