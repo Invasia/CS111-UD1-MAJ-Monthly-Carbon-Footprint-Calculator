@@ -44,32 +44,57 @@ public class Main
   double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
 
     /***** INITIALIZATION SECTION *****/
-    name = UtilityBelt.readString("Enter your name", 1, 30);
-    currentMonth = UtilityBelt.readString("What is the current Month", 3,12);
-    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance in miles:", 0,500);
+
+    name = UtilityBelt.readString("Enter your name: ", 1, 30);
+    currentMonth = UtilityBelt.readString("What is the current Month: ", 3,12);
+    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance in miles: ", 0,500);
     //yearlyPlaneDistance =
     //dailyElectricityUsage = 
     //weeklyWaste =
     //dailyBusDistance =
     //dailyWaterUsage = 
-    //monthlySpending = 
+    //weeklySpending = 
     //weeklyBeefConsumption = 
 
     /***** INTRO SECTION *****/
 
     /***** PROCESSING SECTION *****/
   
-    drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance);
+    int daysInMonth = getDaysInMonth(currentMonth);
+
+
+    drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance, daysInMonth);
 
     /***** OUTPUT SECTION *****/
-    System.out.printf("Your annual driving emissions: %.2f kg CO2\n", drivingEmissions);
+
+    System.out.printf("\n=== Monthly CO2 Emissions Report for %s ===\n", name);
+    System.out.printf("Month: %s (%d days)\n", currentMonth, daysInMonth);
+    System.out.printf("Your monthly driving emissions: %.2f kg CO2\n", drivingEmissions);
     
-      }
+
+    
+
+  }
   
   /***** STATIC METHODS *****/
-  public static double calculateDrivingEmissions(int miles) {
-    return miles * co2PerMileCar * 365; 
+
+  public static int getDaysInMonth(String month) {
+    switch (month.toLowerCase()) {
+        case "january": case "march": case "may": case "july": 
+        case "august": case "october": case "december":
+            return 31;
+        case "april": case "june": case "september": case "november":
+            return 30;
+        case "february":
+            return 28; // if non-leap year
+        default:
+            return 30; // Default to 30 days if input is invalid
     }
+  }
+
+  public static double calculateDrivingEmissions(int miles, int daysInMonth) {
+  return miles * co2PerMileCar * daysInMonth;
+  }
 
 
 }
