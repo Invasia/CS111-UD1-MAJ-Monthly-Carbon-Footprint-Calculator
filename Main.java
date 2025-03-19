@@ -1,7 +1,7 @@
 /********************************************
-*	AUTHORS:	<your names>
-* COLLABORATORS: <name of peer, tutor, instructor, anyone else who helped>
-*	LAST MODIFIED:	3-18-2025
+*	AUTHORS:	Janelle Yambao, Alex Anderson, Mya Baxter 
+* COLLABORATORS: N/A
+*	LAST MODIFIED:	3-19-2025
 ********************************************/
 
 /********************************************
@@ -69,28 +69,28 @@
 *********************************************
 *	STATIC METHODS:
 * calculateDrivingEmissions(int dailyDrivingDistance, int daysInMonth)  
- * - Calculates CO₂ emissions from driving. (Mya)  
+ * - Calculates CO2 emissions from driving. (Mya)  
   
 * calculateElectricityEmissions(int dailyElectricityUsage, int daysInMonth)  
- * - Calculates CO₂ emissions from electricity use. (Janelle)  
+ * - Calculates CO2 emissions from electricity use. (Janelle)  
   
 * calculatePlaneEmissions(int yearlyPlaneDistance)  
- * - Calculates monthly CO₂ emissions from air travel. (Janelle)  
+ * - Calculates monthly CO2 emissions from air travel. (Janelle)  
   
 * calculateWasteEmissions(int weeklyWaste)  
- * - Calculates CO₂ emissions from waste disposal. (Mya)  
+ * - Calculates CO2 emissions from waste disposal. (Mya)  
   
 * calculateBusEmissions(int dailyBusDistance, int daysInMonth)  
- * - Calculates CO₂ emissions from bus travel. (Alex)  
+ * - Calculates CO2 emissions from bus travel. (Alex)  
   
 * calculateWaterEmissions(int dailyWaterUsage, int daysInMonth)  
- * - Calculates CO₂ emissions from water usage. (Alex)  
+ * - Calculates CO2 emissions from water usage. (Alex)  
   
 * calculateBeefEmissions(int weeklyBeefConsumption)  
- * - Calculates CO₂ emissions from beef consumption. (Alex)  
+ * - Calculates CO2 emissions from beef consumption. (Alex)  
   
 * calculateSpendingEmissions(int weeklySpending)  
- * - Calculates CO₂ emissions from spending on clothes. (Alex)
+ * - Calculates CO2 emissions from spending on clothes. (Alex)
 *********************************************/
 
 public class Main 
