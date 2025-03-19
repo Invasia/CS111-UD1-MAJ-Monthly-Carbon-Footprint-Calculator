@@ -29,7 +29,7 @@ public class Main
     public static final double CO2_PER_LITER_WATER = 0.0003; // kg CO2 per liter of water
     public static final double CO2_PER_KG_WASTE = 2.5;     // kg CO2 per kg of waste
     public static final double CO2_PER_100DOLLARS = 10.0; // kg CO₂ per $100 spent on goods
-    public static final double GLOBAL_AVERAGE_EMISSIONS = 333.33; // 4000 kg CO2 per year (monthly average)
+    public static final double GLOBAL_AVERAGE_EMISSIONS = 391.67; // 4700 kg CO2 per year (monthly average)
 
 
   public static void main(String[] args)
