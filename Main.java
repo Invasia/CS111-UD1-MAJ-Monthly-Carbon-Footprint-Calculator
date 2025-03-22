@@ -1,6 +1,6 @@
 /********************************************
 *	AUTHORS:	Janelle Yambao, Alex Anderson, Mya Baxter 
-* COLLABORATORS: N/A
+* COLLABORATORS:  N/A
 *	LAST MODIFIED:	3-19-2025
 ********************************************/
 
@@ -93,8 +93,7 @@
  * - Calculates CO2 emissions from spending on clothes. (Alex)
 *********************************************/
 
-public class Main 
-{
+public class Main {
   /***** CONSTANT SECTION *****/
 
     public static final double CO2_PER_MILE_CAR = 0.404;   // kg CO2 per mile driven (car) 
@@ -108,49 +107,48 @@ public class Main
     public static final double GLOBAL_AVERAGE_EMISSIONS = 391.67; // 4700 kg CO2 per year (monthly average)
 
 
-  public static void main(String[] args)
-  {
+  public static void main(String[] args) {
     
     /***** INTRO SECTION *****/
 
     displayIntroduction();
 
     /***** DECLARATION SECTION *****/
-
-  String name, currentMonth;
-  int dailyDrivingDistance, dailyElectricityUsage, weeklySpending, weeklyBeefConsumption, 
-      dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
-  double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, spendingEmissions, 
-         planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
+    
+    String name, currentMonth;
+    int dailyDrivingDistance, dailyElectricityUsage, weeklySpending, weeklyBeefConsumption, 
+        dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
+    double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, spendingEmissions, 
+           planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
 
     /***** INITIALIZATION SECTION *****/
 
     name = UtilityBelt.readString("Enter your name: ", 1, 30);
     currentMonth = UtilityBelt.readString("What is the current month: ", 3,12);
-    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance (in miles): ", 0, 500);
+    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance (in miles): ", 0, 600);
     yearlyPlaneDistance = UtilityBelt.readInt("Enter your yearly plane distace (in miles): ", 0, 5000);
-    dailyElectricityUsage = UtilityBelt.readInt("Enter how much electricity you use (in kWh): ", 0, 500);
-    weeklyWaste = UtilityBelt.readInt("Enter how much waste (trash) you throw away weekly (in kilograms): ", 0, 500);
-    dailyBusDistance = UtilityBelt.readInt("Enter your daily bus distance (in miles): ", 0, 500);
-    dailyWaterUsage = UtilityBelt.readInt("Enter how much water you use daily (in liters):", 0, 500);
+    dailyElectricityUsage = UtilityBelt.readInt("Enter how much electricity you use (in kWh): ", 0, 600);
+    weeklyWaste = UtilityBelt.readInt("Enter how much waste (trash) you throw away weekly (in kilograms): ", 0, 600);
+    dailyBusDistance = UtilityBelt.readInt("Enter your daily bus distance (in miles): ", 0, 600);
+    dailyWaterUsage = UtilityBelt.readInt("Enter how much water you use daily (in liters): ", 0, 600);
     weeklySpending = UtilityBelt.readInt("Enter how much money you spend in a week (round to nearest whole dollar): $", 0, 999);
-    weeklyBeefConsumption = UtilityBelt.readInt("Enter how much beef you consume in a week (in kilograms):", 0, 200 );
+    weeklyBeefConsumption = UtilityBelt.readInt("Enter how much beef you consume in a week (in kilograms): ", 0, 300 );
 
-   
+
     /***** PROCESSING SECTION *****/
   
-      int daysInMonth = getDaysInMonth(currentMonth);
+    int daysInMonth = getDaysInMonth(currentMonth);
   
-      drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance, daysInMonth);
-      electricityEmissions = calculateElectricityEmissions(dailyElectricityUsage, daysInMonth);
-      planeEmissions = calculatePlaneEmissions(yearlyPlaneDistance);
-      wasteEmissions = calculateWasteEmissions(weeklyWaste);
-      busEmissions = calculateBusEmissions(dailyBusDistance, daysInMonth);
-      waterEmissions = calculateWaterEmissions(dailyWaterUsage, daysInMonth);
-      beefEmissions = calculateBeefEmissions(weeklyBeefConsumption);
-      spendingEmissions = calculateSpendingEmissions(weeklySpending); 
-      totalEmissions = drivingEmissions + electricityEmissions + planeEmissions + wasteEmissions +
-                       busEmissions + waterEmissions + beefEmissions + spendingEmissions;
+    drivingEmissions = calculateDrivingEmissions(dailyDrivingDistance, daysInMonth);
+    electricityEmissions = calculateElectricityEmissions(dailyElectricityUsage, daysInMonth);
+    planeEmissions = calculatePlaneEmissions(yearlyPlaneDistance);
+    wasteEmissions = calculateWasteEmissions(weeklyWaste);
+    busEmissions = calculateBusEmissions(dailyBusDistance, daysInMonth);
+    waterEmissions = calculateWaterEmissions(dailyWaterUsage, daysInMonth);
+    beefEmissions = calculateBeefEmissions(weeklyBeefConsumption);
+    spendingEmissions = calculateSpendingEmissions(weeklySpending); 
+    totalEmissions = drivingEmissions + electricityEmissions + planeEmissions + wasteEmissions +
+                     busEmissions + waterEmissions + beefEmissions + spendingEmissions;
 
 
     /***** OUTPUT SECTION *****/
@@ -177,7 +175,8 @@ public class Main
       }
   }
   
-  /***** STATIC METHODS *****/
+
+    /***** STATIC METHODS *****/
 
   public static void displayIntroduction() { 
     System.out.println("=================================================");
@@ -218,7 +217,7 @@ public class Main
   }
 
   public static double calculateWasteEmissions(int weeklyWaste) {
-    return weeklyWaste * CO2_PER_KG_WASTE * 4 ;// 4 weeks in month 
+    return weeklyWaste * CO2_PER_KG_WASTE * 4 ; // 4 weeks in month (Lines: 220, 231, 235) 
   }
   public static double calculateBusEmissions(int dailyBusDistance, int daysInMonth) {
   return dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth;
