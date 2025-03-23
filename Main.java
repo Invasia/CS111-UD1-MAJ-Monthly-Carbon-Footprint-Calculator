@@ -153,24 +153,24 @@ public class Main {
 
     /***** OUTPUT SECTION *****/
 
-    System.out.printf("\n=== Monthly CO2 Emissions Report for %s ===\n", name);
-    System.out.printf("Month: %s (%d days)\n", currentMonth, daysInMonth);
-    System.out.printf("Your monthly driving emissions: %.2f kg CO2\n", drivingEmissions);
-    System.out.printf("Your plane emissions(monthly Average): %.2f kg CO2\n", planeEmissions);
-    System.out.printf("Your monthly electricity emissions: %.2f kg CO2\n", electricityEmissions);
-    System.out.printf("Your monthly waste emissions: %.2f kg CO2\n", wasteEmissions);
-    System.out.printf("Your monthly bus emissions: %.2f kg CO2\n", busEmissions);
-    System.out.printf("Your monthly water emissions: %.2f kg CO2\n", waterEmissions);
-    System.out.printf("Your monthly spending emissions: %.2f kg CO2\n", spendingEmissions);
-    System.out.printf("Your monthly beef consumption: %.2f kg CO2\n", beefEmissions);
-    System.out.printf("TOTAL monthly CO2 Emissions: %.2f kg CO2\n", totalEmissions);
+    System.out.printf("%n=== Monthly CO2 Emissions Report for %s ===%n", name);
+    System.out.printf("Month: %s (%d days)%n", currentMonth, daysInMonth);
+    System.out.printf("Your monthly driving emissions: %.2f kg CO2%n", drivingEmissions);
+    System.out.printf("Your plane emissions(monthly Average): %.2f kg CO2%n", planeEmissions);
+    System.out.printf("Your monthly electricity emissions: %.2f kg CO2%n", electricityEmissions);
+    System.out.printf("Your monthly waste emissions: %.2f kg CO2%n", wasteEmissions);
+    System.out.printf("Your monthly bus emissions: %.2f kg CO2%n", busEmissions);
+    System.out.printf("Your monthly water emissions: %.2f kg CO2%n", waterEmissions);
+    System.out.printf("Your monthly spending emissions: %.2f kg CO2%n", spendingEmissions);
+    System.out.printf("Your monthly beef consumption: %.2f kg CO2%n", beefEmissions);
+    System.out.printf("TOTAL monthly CO2 Emissions: %.2f kg CO2%n", totalEmissions);
 
     System.out.println("\n===== The Global Average =====");
     if (totalEmissions < GLOBAL_AVERAGE_EMISSIONS) {
-      System.out.printf("✅ Your emissions (%.2f kg CO2) are BELOW the global monthly average (%.2f kg CO2)!\n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
+      System.out.printf("✅ Your emissions (%.2f kg CO2) are BELOW the global monthly average (%.2f kg CO2)!%n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
       System.out.println("Great job! Keep up your eco-friendly habits! ");
     } else {
-      System.out.printf("❌ Your emissions (%.2f kg CO2) are ABOVE the global monthly average (%.2f kg CO2).\n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
+      System.out.printf("❌ Your emissions (%.2f kg CO2) are ABOVE the global monthly average (%.2f kg CO2).%n", totalEmissions, GLOBAL_AVERAGE_EMISSIONS);
       System.out.println("Consider reducing your carbon footprint by driving less, using energy-efficient appliances, and eating less beef! ");
       }
   }
