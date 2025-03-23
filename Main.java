@@ -64,7 +64,7 @@
     ELSE  
         PRINT "Your emissions are ABOVE the global average!"  
         PRINT "Consider ways to reduce your carbon footprint."  
-    ENDIF  
+    END IF  
 * END
 *********************************************
 *	STATIC METHODS:
@@ -125,8 +125,8 @@ public class Main {
 
     name = UtilityBelt.readString("Enter your name: ", 1, 30);
     currentMonth = UtilityBelt.readString("What is the current month: ", 3,12);
-    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance (in miles): ", 0, 600);
-    yearlyPlaneDistance = UtilityBelt.readInt("Enter your yearly plane distace (in miles): ", 0, 5000);
+    dailyDrivingDistance = UtilityBelt.readInt("Enter your daily driving distance (in miles): ", 0, 700);
+    yearlyPlaneDistance = UtilityBelt.readInt("Enter your yearly plane distace (in miles): ", 0, 800);
     dailyElectricityUsage = UtilityBelt.readInt("Enter how much electricity you use (in kWh): ", 0, 600);
     weeklyWaste = UtilityBelt.readInt("Enter how much waste (trash) you throw away weekly (in kilograms): ", 0, 600);
     dailyBusDistance = UtilityBelt.readInt("Enter your daily bus distance (in miles): ", 0, 600);
@@ -220,11 +220,11 @@ public class Main {
     return weeklyWaste * CO2_PER_KG_WASTE * 4 ; // 4 weeks in month (Lines: 220, 231, 235) 
   }
   public static double calculateBusEmissions(int dailyBusDistance, int daysInMonth) {
-  return dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth;
+    return dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth;
   }
 
   public static double calculateWaterEmissions(int dailyWaterUsage, int daysInMonth) {
-  return dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth; 
+    return dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth; 
   }
 
   public static double calculateBeefEmissions(int weeklyBeefConsumption) {
