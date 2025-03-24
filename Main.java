@@ -9,88 +9,87 @@
 *********************************************
 *	PROGRAM DESCRIPTION:
 *	This program calculates a user's monthly carbon dioxide (CO2) emissions 
-  based on their daily activities, such as driving, electricity usage, beef consumption, 
-  transportation, and spending. It then compares the user's total emissions to the global 
-  monthly average and provides feedback on their environmental impact.
+* based on their daily activities, such as driving, electricity usage, beef consumption, 
+* transportation, and spending. It then compares the user's total emissions to the global 
+* monthly average and provides feedback on their environmental impact.
 *********************************************
 *	ALGORITHM:
 *	START  
 * Get user inputs  
-    ASK user for name  
-    ASK user for the current month  
-    ASK user for daily driving distance (miles)  
-    ASK user for yearly plane travel distance (miles)  
-    ASK user for daily electricity usage (kWh)  
-    ASK user for weekly waste production (kg)  
-    ASK user for daily bus travel distance (miles)  
-    ASK user for daily water usage (liters)  
-    ASK user for weekly spending ($)  
-    ASK user for weekly beef consumption (kg)  
+* ASK user for name  
+* ASK user for the current month  
+* ASK user for daily driving distance (miles)  
+* ASK user for yearly plane travel distance (miles)  
+* ASK user for daily electricity usage (kWh)  
+* ASK user for weekly waste production (kg)  
+* ASK user for daily bus travel distance (miles)  
+* ASK user for daily water usage (liters)  
+* ASK user for weekly spending ($)  
+* ASK user for weekly beef consumption (kg)  
 
 * Get the number of days in the given month  
-    daysInMonth = getDaysInMonth(currentMonth)  
+* daysInMonth = getDaysInMonth(currentMonth)  
 
 * Calculate emissions  
-    drivingEmissions = dailyDrivingDistance * CO2_PER_MILE_CAR * daysInMonth  
-    electricityEmissions = dailyElectricityUsage * CO2_PER_KWH * daysInMonth  
-    planeEmissions = (yearlyPlaneDistance / 12) * CO2_PER_MILE_PLANE  
-    wasteEmissions = weeklyWaste * CO2_PER_KG_WASTE * 4  
-    busEmissions = dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth  
-    waterEmissions = dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth  
-    beefEmissions = weeklyBeefConsumption * CO2_PER_KG_BEEF * 4  
-    spendingEmissions = (weeklySpending / 100) * CO2_PER_100DOLLARS * 4  
+* drivingEmissions = dailyDrivingDistance * CO2_PER_MILE_CAR * daysInMonth  
+* electricityEmissions = dailyElectricityUsage * CO2_PER_KWH * daysInMonth  
+* planeEmissions = (yearlyPlaneDistance / 12) * CO2_PER_MILE_PLANE  
+* wasteEmissions = weeklyWaste * CO2_PER_KG_WASTE * 4  
+* busEmissions = dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth  
+* waterEmissions = dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth  
+* beefEmissions = weeklyBeefConsumption * CO2_PER_KG_BEEF * 4  
+* spendingEmissions = (weeklySpending / 100) * CO2_PER_100DOLLARS * 4  
 
 * Calculate total emissions  
-    totalEmissions = drivingEmissions + electricityEmissions + planeEmissions +   
-                     wasteEmissions + busEmissions + waterEmissions +   
-                     beefEmissions + spendingEmissions  
+*   totalEmissions = drivingEmissions + electricityEmissions + planeEmissions +   
+*                    wasteEmissions + busEmissions + waterEmissions +   
+*                    beefEmissions + spendingEmissions  
 
 * Display results  
-    PRINT "=== Monthly CO2 Emissions Report ==="  
-    PRINT "Month: ", currentMonth, " (", daysInMonth, " days)"  
-    PRINT "Driving emissions: ", drivingEmissions, " kg CO2"  
-    PRINT "Plane emissions: ", planeEmissions, " kg CO2"  
-    PRINT "Electricity emissions: ", electricityEmissions, " kg CO2"  
-    PRINT "Waste emissions: ", wasteEmissions, " kg CO2"  
-    PRINT "Bus emissions: ", busEmissions, " kg CO2"  
-    PRINT "Water emissions: ", waterEmissions, " kg CO2"  
-    PRINT "Spending emissions: ", spendingEmissions, " kg CO2"  
-    PRINT "Beef consumption emissions: ", beefEmissions, " kg CO2"  
-    PRINT "TOTAL monthly CO2 Emissions: ", totalEmissions, " kg CO2"  
+* PRINT "=== Monthly CO2 Emissions Report ==="  
+* PRINT "Month: ", currentMonth, " (", daysInMonth, " days)"  
+* PRINT "Driving emissions: ", drivingEmissions, " kg CO2"  
+* PRINT "Plane emissions: ", planeEmissions, " kg CO2"  
+* PRINT "Electricity emissions: ", electricityEmissions, " kg CO2"  
+* PRINT "Waste emissions: ", wasteEmissions, " kg CO2"  
+* PRINT "Bus emissions: ", busEmissions, " kg CO2"  
+* PRINT "Water emissions: ", waterEmissions, " kg CO2"  
+* PRINT "Spending emissions: ", spendingEmissions, " kg CO2"  
+* PRINT "Beef consumption emissions: ", beefEmissions, " kg CO2"  
+* PRINT "TOTAL monthly CO2 Emissions: ", totalEmissions, " kg CO2"  
 
 * Compare to global average  
-    IF totalEmissions < GLOBAL_AVERAGE_EMISSIONS THEN  
-        PRINT "Your emissions are BELOW the global average!"  
-    ELSE  
-        PRINT "Your emissions are ABOVE the global average!"  
-        PRINT "Consider ways to reduce your carbon footprint."  
-    END IF  
+*   IF totalEmissions < GLOBAL_AVERAGE_EMISSIONS THEN  
+*       PRINT "Your emissions are BELOW the global average!"  
+*   ELSE  
+*       PRINT "Your emissions are ABOVE the global average!"  
+*       PRINT "Consider ways to reduce your carbon footprint."  
 * END
 *********************************************
 *	STATIC METHODS:
 * calculateDrivingEmissions(int dailyDrivingDistance, int daysInMonth)  
- * - Calculates CO2 emissions from driving. (Mya)  
+* - Calculates CO2 emissions from driving. (Mya)  
   
 * calculateElectricityEmissions(int dailyElectricityUsage, int daysInMonth)  
- * - Calculates CO2 emissions from electricity use. (Janelle)  
+* - Calculates CO2 emissions from electricity use. (Janelle)  
   
 * calculatePlaneEmissions(int yearlyPlaneDistance)  
- * - Calculates monthly CO2 emissions from air travel. (Janelle)  
+* - Calculates monthly CO2 emissions from air travel. (Janelle)  
   
 * calculateWasteEmissions(int weeklyWaste)  
- * - Calculates CO2 emissions from waste disposal. (Mya)  
+* - Calculates CO2 emissions from waste disposal. (Mya)  
   
 * calculateBusEmissions(int dailyBusDistance, int daysInMonth)  
- * - Calculates CO2 emissions from bus travel. (Alex)  
+* - Calculates CO2 emissions from bus travel. (Alex)  
   
 * calculateWaterEmissions(int dailyWaterUsage, int daysInMonth)  
- * - Calculates CO2 emissions from water usage. (Alex)  
+* - Calculates CO2 emissions from water usage. (Alex)  
   
 * calculateBeefEmissions(int weeklyBeefConsumption)  
- * - Calculates CO2 emissions from beef consumption. (Alex)  
+* - Calculates CO2 emissions from beef consumption. (Alex)  
   
 * calculateSpendingEmissions(int weeklySpending)  
- * - Calculates CO2 emissions from spending on clothes. (Alex)
+* - Calculates CO2 emissions from spending on clothes. (Alex)
 *********************************************/
 
 public class Main {
@@ -116,10 +115,10 @@ public class Main {
     /***** DECLARATION SECTION *****/
     
     String name, currentMonth;
-    int dailyDrivingDistance, dailyElectricityUsage, weeklySpending, weeklyBeefConsumption, 
+    int dailyDrivingDistance, dailyElectricityUsage, weeklySpending, 
         dailyBusDistance, yearlyPlaneDistance, dailyWaterUsage, weeklyWaste; 
     double drivingEmissions, electricityEmissions, beefEmissions, busEmissions, spendingEmissions, 
-           planeEmissions, waterEmissions, wasteEmissions, totalEmissions;  
+           planeEmissions, waterEmissions, wasteEmissions, weeklyBeefConsumption,  totalEmissions;  
 
     /***** INITIALIZATION SECTION *****/
 
@@ -132,7 +131,7 @@ public class Main {
     dailyBusDistance = UtilityBelt.readInt("Enter your daily bus distance (in miles): ", 0, 600);
     dailyWaterUsage = UtilityBelt.readInt("Enter how much water you use daily (in liters): ", 0, 600);
     weeklySpending = UtilityBelt.readInt("Enter how much money you spend in a week (round to nearest whole dollar): $", 0, 999);
-    weeklyBeefConsumption = UtilityBelt.readInt("Enter how much beef you consume in a week (in kilograms): ", 0, 300 );
+    weeklyBeefConsumption = UtilityBelt.readDouble("Enter how much beef you consume in a week (in kilograms): ", 0, 300 );
 
 
     /***** PROCESSING SECTION *****/
@@ -227,7 +226,7 @@ public class Main {
     return dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth; 
   }
 
-  public static double calculateBeefEmissions(int weeklyBeefConsumption) {
+  public static double calculateBeefEmissions(double weeklyBeefConsumption) {
     return weeklyBeefConsumption * CO2_PER_KG_BEEF * 4;
   }
 
