@@ -14,57 +14,32 @@
 * monthly average and provides feedback on their environmental impact.
 *********************************************
 *	ALGORITHM:
-*	START  
-* Get user inputs  
-* ASK user for name  
-* ASK user for the current month  
-* ASK user for daily driving distance (miles)  
-* ASK user for yearly plane travel distance (miles)  
-* ASK user for daily electricity usage (kWh)  
-* ASK user for weekly waste production (kg)  
-* ASK user for daily bus travel distance (miles)  
-* ASK user for daily water usage (liters)  
-* ASK user for weekly spending ($)  
-* ASK user for weekly beef consumption (kg)  
-
-* Get the number of days in the given month  
-* daysInMonth = getDaysInMonth(currentMonth)  
-
-* Calculate emissions  
-* drivingEmissions = dailyDrivingDistance * CO2_PER_MILE_CAR * daysInMonth  
-* electricityEmissions = dailyElectricityUsage * CO2_PER_KWH * daysInMonth  
-* planeEmissions = (yearlyPlaneDistance / 12) * CO2_PER_MILE_PLANE  
-* wasteEmissions = weeklyWaste * CO2_PER_KG_WASTE * 4  
-* busEmissions = dailyBusDistance * CO2_PER_MILE_BUS * daysInMonth  
-* waterEmissions = dailyWaterUsage * CO2_PER_LITER_WATER * daysInMonth  
-* beefEmissions = weeklyBeefConsumption * CO2_PER_KG_BEEF * 4  
-* spendingEmissions = (weeklySpending / 100) * CO2_PER_100DOLLARS * 4  
-
-* Calculate total emissions  
-*   totalEmissions = drivingEmissions + electricityEmissions + planeEmissions +   
-*                    wasteEmissions + busEmissions + waterEmissions +   
-*                    beefEmissions + spendingEmissions  
-
-* Display results  
-* PRINT "=== Monthly CO2 Emissions Report ==="  
-* PRINT "Month: ", currentMonth, " (", daysInMonth, " days)"  
-* PRINT "Driving emissions: ", drivingEmissions, " kg CO2"  
-* PRINT "Plane emissions: ", planeEmissions, " kg CO2"  
-* PRINT "Electricity emissions: ", electricityEmissions, " kg CO2"  
-* PRINT "Waste emissions: ", wasteEmissions, " kg CO2"  
-* PRINT "Bus emissions: ", busEmissions, " kg CO2"  
-* PRINT "Water emissions: ", waterEmissions, " kg CO2"  
-* PRINT "Spending emissions: ", spendingEmissions, " kg CO2"  
-* PRINT "Beef consumption emissions: ", beefEmissions, " kg CO2"  
-* PRINT "TOTAL monthly CO2 Emissions: ", totalEmissions, " kg CO2"  
-
-* Compare to global average  
-*   IF totalEmissions < GLOBAL_AVERAGE_EMISSIONS THEN  
-*       PRINT "Your emissions are BELOW the global average!"  
-*   ELSE  
-*       PRINT "Your emissions are ABOVE the global average!"  
-*       PRINT "Consider ways to reduce your carbon footprint."  
-* END
+* - Display introduction message
+* - Get user input for:
+* - Name and current month
+* - Daily driving distance
+* - Yearly plane travel distance
+* - Daily electricity usage
+* - Weekly waste production
+* - Daily bus travel distance
+* - Daily water usage
+* - Weekly spending
+* - Weekly beef consumption
+* - Determine the number of days in the current month
+* - Calculate emissions for:
+* - Driving (based on daily miles and month length)
+* - Plane travel (based on yearly average per month)
+* - Electricity usage (based on daily kWh and month length)
+* - Waste production (weekly emissions scaled to a month)
+* - Bus travel (based on daily miles and month length)
+* - Water usage (based on daily liters and month length)
+* - Spending (weekly spending emissions scaled to a month)
+* - Beef consumption (weekly emissions scaled to a month)
+* - Calculate total monthly CO2 emissions
+* - Display formatted results for each category
+* - Compare total emissions to the global average:
+* - If below, display a positive message
+* - If above, suggest ways to reduce emissions
 *********************************************
 *	STATIC METHODS:
 * calculateDrivingEmissions(int dailyDrivingDistance, int daysInMonth)  
